@@ -38,6 +38,8 @@
    Light: parchment page, dark brown text, deep teal.
    Teal is kept for links and controls; everything else is brown or parchment.
    The dark default itself is set in assets/js/theme.js.
+   Edits here change the version stamp on main.css (_plugins/css_cache_bust.rb),
+   so a reloaded page always comes with its matching styles.
    NOTE: this file shadows al_folio_core's assets/css/main.scss; after a gem
    upgrade, re-copy the gem's version and keep this block at the end. */
 :root {

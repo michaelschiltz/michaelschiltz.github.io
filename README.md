@@ -28,6 +28,8 @@ The dark look is the default: bistre background #211610, parchment text #E9DECE,
 
 Both files are local copies of files in the al_folio_core gem. After upgrading the gem, re-copy its versions, re-append the colour block to `main.scss` and redo the two changes marked `LOCAL` in `theme.js`.
 
+`_plugins/css_cache_bust.rb` makes the version stamp on `main.css` follow `assets/css/main.scss`, so after a deploy a normal page reload brings the new styles, instead of the old ones for up to ten minutes.
+
 ## Fonts
 
 IBM Plex: Serif for text and headings, Sans for the menu, buttons, labels and footer, Mono for code and the address. The files are hosted here, in `assets/fonts/`, and declared in `assets/css/fonts.css`; `_config.yml` links that file in place of Google Fonts (`third_party_libraries` → `google_fonts`). Which font is used where is set in the last block of `assets/css/main.scss`. Japanese text uses the Mincho or Gothic font on the visitor's own computer.
