@@ -33,14 +33,38 @@
 @use "typograms";
 
 /* ---- Site-specific colours --------------------------------------------------
-   Dark (the default look): bistre background, parchment text, soft teal blue
-   for anything clickable. Light: al-folio's white with an oxblood accent.
+   Two versions of one palette, brown with teal as its complement.
+   Dark (the default): bistre page, parchment text, soft teal blue.
+   Light: parchment page, dark brown text, deep teal.
+   Teal is kept for links and controls; everything else is brown or parchment.
    The dark default itself is set in assets/js/theme.js.
    NOTE: this file shadows al_folio_core's assets/css/main.scss; after a gem
    upgrade, re-copy the gem's version and keep this block at the end. */
 :root {
-  --global-theme-color: #7b2226;
-  --global-hover-color: #7b2226;
+  --global-bg-color: #f6f0e6;
+  --global-card-bg-color: #fbf7f0;
+  --global-code-bg-color: #ede4d5;
+  --global-divider-color: #d8cbb8;
+  --global-text-color: #2b1d15;
+  --global-text-color-light: #6b5747;
+  --global-theme-color: #1f6270;
+  --global-hover-color: #143f49;
+  --global-hover-text-color: #f6f0e6;
+  --global-highlight-color: #1f6270;
+  --global-footer-bg-color: #eae0d0;
+  --global-footer-text-color: #6b5747;
+  --global-footer-link-color: #2b1d15;
+  --global-distill-app-color: #6b5747;
+  --global-back-to-top-bg-color: rgba(43, 29, 21, 0.5);
+  --global-back-to-top-text-color: #f6f0e6;
+  --global-newsletter-bg-color: #fbf7f0;
+  --global-newsletter-text-color: #2b1d15;
+
+  /* Site-only tokens, used by the rules below */
+  --site-label-bg: #dfd2bf;
+  --site-quote-bar: #b9a489;
+  --site-search-selected: #ede4d5;
+  --site-search-overlay: rgba(43, 29, 21, 0.45);
 }
 html[data-theme="dark"] {
   --global-bg-color: #211610;
@@ -61,73 +85,89 @@ html[data-theme="dark"] {
   --global-back-to-top-text-color: #211610;
   --global-newsletter-bg-color: #2b1d15;
   --global-newsletter-text-color: #e9dece;
+
+  --site-label-bg: #46362b;
+  --site-quote-bar: #6f5a4a;
+  --site-search-selected: #3a2a20;
+  --site-search-overlay: rgba(23, 16, 12, 0.75);
 }
 
-/* Bookshelf status labels in the dark look: teal for the book being read,
-   quiet brown for every other status (replaces al-folio's rainbow). */
-html[data-theme="dark"] figure.cover figcaption {
-  color: #e9dece;
-  background-color: #46362b;
+/* The rules below apply to both versions. */
+
+/* Bookshelf status labels: teal for the book being read, quiet brown for every
+   other status (replaces al-folio's rainbow). */
+html[data-theme] figure.cover figcaption {
+  color: var(--global-text-color);
+  background-color: var(--site-label-bg);
 }
-html[data-theme="dark"] figure.cover figcaption.reading {
-  color: #211610;
-  background-color: #6db3c0;
+html[data-theme] figure.cover figcaption.reading {
+  color: var(--global-hover-text-color);
+  background-color: var(--global-theme-color);
 }
-html[data-theme="dark"] figure.cover a.cover-link:hover {
-  color: #9ccfd8 !important;
+html[data-theme] figure.cover a.cover-link:hover {
+  color: var(--global-hover-color) !important;
 }
 
-/* Dark look, details: teal is kept for links and controls, so date badges and
-   the quotation bar are brown; table text is parchment instead of white. */
-html[data-theme="dark"] .table-dark {
-  color: #e9dece;
+/* Tables, CV date badges, quotation bar, rules, filter box. */
+html[data-theme] .table {
+  color: var(--global-text-color);
 }
-html[data-theme="dark"] .cv .card .list-group-item .badge {
-  color: #e9dece !important;
-  background-color: #46362b !important;
+html[data-theme] .cv .card .list-group-item .badge {
+  color: var(--global-text-color) !important;
+  background-color: var(--site-label-bg) !important;
 }
-html[data-theme="dark"] blockquote {
-  border-left-color: #6f5a4a;
+html[data-theme] blockquote {
+  border-left-color: var(--site-quote-bar);
 }
-html[data-theme="dark"] input::placeholder {
-  color: #b3a392;
+html[data-theme] hr {
+  border-color: var(--global-divider-color);
+}
+html[data-theme] input::placeholder {
+  color: var(--global-text-color-light);
   opacity: 1;
 }
-html[data-theme="dark"] hr {
-  border-color: #46362b;
-}
 
-/* BibTeX and code blocks (al-folio's default is a neutral grey box). */
-html[data-theme="dark"] .highlight pre {
-  color: #e9dece;
-  background-color: #2e2018;
+/* BibTeX and code blocks. */
+html[data-theme] .highlight pre {
+  color: var(--global-text-color);
+  background-color: var(--global-code-bg-color);
 }
-html[data-theme="dark"] .highlight code,
-html[data-theme="dark"] .highlight .p,
-html[data-theme="dark"] .highlight .nl {
-  color: #e9dece;
+html[data-theme] .highlight code,
+html[data-theme] .highlight .p,
+html[data-theme] .highlight .nl,
+html[data-theme] .highlight .s {
+  color: var(--global-text-color);
+  font-weight: normal;
 }
-html[data-theme="dark"] .highlight .na,
-html[data-theme="dark"] .highlight .o {
-  color: #b3a392;
-}
-html[data-theme="dark"] .highlight .nc {
-  color: #b3a392;
+html[data-theme] .highlight .na,
+html[data-theme] .highlight .nc,
+html[data-theme] .highlight .o {
+  color: var(--global-text-color-light);
+  font-weight: normal;
   text-decoration: none;
-}
-html[data-theme="dark"] .highlight .s {
-  color: #e9dece;
 }
 
 /* Search box (ctrl k). */
-html[data-theme="dark"] ninja-keys {
-  --ninja-text-color: #e9dece;
-  --ninja-selected-text-color: #e9dece;
-  --ninja-placeholder-color: #b3a392;
-  --ninja-secondary-text-color: #b3a392;
-  --ninja-group-text-color: #b3a392;
-  --ninja-secondary-background-color: #46362b;
-  --ninja-selected-background: #3a2a20;
-  --ninja-footer-background: #17100c;
-  --ninja-overflow-background: rgba(23, 16, 12, 0.75);
+html[data-theme] ninja-keys {
+  --ninja-text-color: var(--global-text-color);
+  --ninja-selected-text-color: var(--global-text-color);
+  --ninja-placeholder-color: var(--global-text-color-light);
+  --ninja-secondary-text-color: var(--global-text-color-light);
+  --ninja-group-text-color: var(--global-text-color-light);
+  --ninja-secondary-background-color: var(--global-divider-color);
+  --ninja-selected-background: var(--site-search-selected);
+  --ninja-footer-background: var(--global-footer-bg-color);
+  --ninja-overflow-background: var(--site-search-overlay);
+}
+
+/* "Back to top" button: keep it clear of the fixed footer, which wraps to more
+   lines on narrow screens. */
+html[data-theme] #back-to-top {
+  bottom: 84px;
+}
+@media (max-width: 767px) {
+  html[data-theme] #back-to-top {
+    bottom: 156px;
+    right: 16px;
+  }
 }
