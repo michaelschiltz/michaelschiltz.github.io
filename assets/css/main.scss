@@ -167,7 +167,68 @@ html[data-theme] #back-to-top {
 }
 @media (max-width: 767px) {
   html[data-theme] #back-to-top {
-    bottom: 156px;
+    bottom: 168px;
     right: 16px;
   }
+}
+
+/* ---- Site-specific type -----------------------------------------------------
+   IBM Plex throughout: Serif for text and headings, Sans for the small parts
+   (menu, buttons, labels, footer), Mono for code and the address. The fonts are
+   declared in assets/css/fonts.css. Japanese uses the Mincho or Gothic font on
+   the visitor's own computer. */
+:root {
+  --site-serif: "IBM Plex Serif", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --site-sans: "IBM Plex Sans", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+  --site-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+}
+body {
+  font-family: var(--site-serif);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--site-serif);
+  font-weight: 400;
+}
+.publications ol.bibliography li .title {
+  font-weight: 500;
+}
+.cv .card .title {
+  font-weight: 600;
+}
+.projects .card-title {
+  font-size: 1.5rem;
+  word-break: keep-all; /* keeps 塵劫記 on one line */
+}
+.navbar,
+.btn,
+.badge,
+footer.fixed-bottom,
+#toc-sidebar,
+input,
+button,
+ninja-keys,
+html[data-theme] figure.cover figcaption {
+  font-family: var(--site-sans);
+}
+.navbar {
+  font-size: 1rem;
+}
+@media (min-width: 576px) and (max-width: 899px) {
+  .navbar {
+    font-size: 0.84rem; /* keeps the menu on one line on tablets */
+  }
+}
+pre,
+code,
+kbd,
+.profile .more-info {
+  font-family: var(--site-mono);
 }
