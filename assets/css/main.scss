@@ -32,8 +32,10 @@
 @use "teachings";
 @use "typograms";
 
-/* ---- Site-specific accent colour (oxblood light / gilt dark) --------------------------------
-   Overrides al-folio's default magenta (light) / cyan (dark) theme tokens.
+/* ---- Site-specific colours --------------------------------------------------
+   Dark (the default look): bistre background, parchment text, soft teal blue
+   for anything clickable. Light: al-folio's white with an oxblood accent.
+   The dark default itself is set in assets/js/theme.js.
    NOTE: this file shadows al_folio_core's assets/css/main.scss; after a gem
    upgrade, re-copy the gem's version and keep this block at the end. */
 :root {
@@ -41,6 +43,91 @@
   --global-hover-color: #7b2226;
 }
 html[data-theme="dark"] {
-  --global-theme-color: #c9a45c;
-  --global-hover-color: #c9a45c;
+  --global-bg-color: #211610;
+  --global-card-bg-color: #2b1d15;
+  --global-code-bg-color: #2e2018;
+  --global-divider-color: #46362b;
+  --global-text-color: #e9dece;
+  --global-text-color-light: #b3a392;
+  --global-theme-color: #6db3c0;
+  --global-hover-color: #9ccfd8;
+  --global-hover-text-color: #211610;
+  --global-highlight-color: #6db3c0;
+  --global-footer-bg-color: #17100c;
+  --global-footer-text-color: #b3a392;
+  --global-footer-link-color: #e9dece;
+  --global-distill-app-color: #b3a392;
+  --global-back-to-top-bg-color: rgba(233, 222, 206, 0.5);
+  --global-back-to-top-text-color: #211610;
+  --global-newsletter-bg-color: #2b1d15;
+  --global-newsletter-text-color: #e9dece;
+}
+
+/* Bookshelf status labels in the dark look: teal for the book being read,
+   quiet brown for every other status (replaces al-folio's rainbow). */
+html[data-theme="dark"] figure.cover figcaption {
+  color: #e9dece;
+  background-color: #46362b;
+}
+html[data-theme="dark"] figure.cover figcaption.reading {
+  color: #211610;
+  background-color: #6db3c0;
+}
+html[data-theme="dark"] figure.cover a.cover-link:hover {
+  color: #9ccfd8 !important;
+}
+
+/* Dark look, details: teal is kept for links and controls, so date badges and
+   the quotation bar are brown; table text is parchment instead of white. */
+html[data-theme="dark"] .table-dark {
+  color: #e9dece;
+}
+html[data-theme="dark"] .cv .card .list-group-item .badge {
+  color: #e9dece !important;
+  background-color: #46362b !important;
+}
+html[data-theme="dark"] blockquote {
+  border-left-color: #6f5a4a;
+}
+html[data-theme="dark"] input::placeholder {
+  color: #b3a392;
+  opacity: 1;
+}
+html[data-theme="dark"] hr {
+  border-color: #46362b;
+}
+
+/* BibTeX and code blocks (al-folio's default is a neutral grey box). */
+html[data-theme="dark"] .highlight pre {
+  color: #e9dece;
+  background-color: #2e2018;
+}
+html[data-theme="dark"] .highlight code,
+html[data-theme="dark"] .highlight .p,
+html[data-theme="dark"] .highlight .nl {
+  color: #e9dece;
+}
+html[data-theme="dark"] .highlight .na,
+html[data-theme="dark"] .highlight .o {
+  color: #b3a392;
+}
+html[data-theme="dark"] .highlight .nc {
+  color: #b3a392;
+  text-decoration: none;
+}
+html[data-theme="dark"] .highlight .s {
+  color: #e9dece;
+}
+
+/* Search box (ctrl k). */
+html[data-theme="dark"] ninja-keys {
+  --ninja-text-color: #e9dece;
+  --ninja-selected-text-color: #e9dece;
+  --ninja-placeholder-color: #b3a392;
+  --ninja-secondary-text-color: #b3a392;
+  --ninja-group-text-color: #b3a392;
+  --ninja-secondary-background-color: #46362b;
+  --ninja-selected-background: #3a2a20;
+  --ninja-footer-background: #17100c;
+  --ninja-overflow-background: rgba(23, 16, 12, 0.75);
 }

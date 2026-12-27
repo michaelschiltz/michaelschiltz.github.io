@@ -23,5 +23,8 @@ module.exports = {
     // and page chrome (scroll-progress bar, ToC) bleeds through a zoomed image.
     "medium-zoom-overlay",
     "medium-zoom-image--opened",
+    // the "back to top" button is created at runtime too; without this its theme
+    // colours are purged and it shows as plain black.
+    "back-to-top",
   ],
 };

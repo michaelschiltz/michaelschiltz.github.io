@@ -22,9 +22,11 @@ Settings → Actions → General → Workflow permissions: *Read and write*; Set
 
 To go live, push to `michaelschiltz.github.io` with `baseurl: ""` and repeat steps 3–4.
 
-## Accent colour
+## Colours
 
-Oxblood #7B2226 (light mode) and gilt #C9A45C (dark mode) is set in a block at the end of `assets/css/main.scss`. That file is a local copy of the al_folio_core gem's stylesheet: after upgrading the gem, re-copy the gem's version and re-append the block.
+The dark look is the default: bistre background #211610, parchment text #E9DECE, soft teal blue #6DB3C0 for anything clickable. The light look (one click on the sun/moon button) is white with oxblood #7B2226. Both are set in the block at the end of `assets/css/main.scss`; the dark default and the two-way toggle are set in `assets/js/theme.js`.
+
+Both files are local copies of files in the al_folio_core gem. After upgrading the gem, re-copy its versions, re-append the colour block to `main.scss` and redo the two changes marked `LOCAL` in `theme.js`.
 
 ## Licence
 
