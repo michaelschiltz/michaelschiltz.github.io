@@ -34,7 +34,7 @@
 
 /* ---- Site-specific colours --------------------------------------------------
    Two versions of one palette, brown with teal as its complement.
-   Dark (the default): chestnut page, parchment text, soft teal blue.
+   Dark (the default): walnut page, parchment text, soft teal blue.
    Light: parchment page, dark brown text, deep teal.
    Teal is kept for links and controls; everything else is brown or parchment.
    The dark default itself is set in assets/js/theme.js.
@@ -69,29 +69,29 @@
   --site-search-overlay: rgba(43, 29, 21, 0.45);
 }
 html[data-theme="dark"] {
-  --global-bg-color: #3c281d;
-  --global-card-bg-color: #453126;
-  --global-code-bg-color: #483428;
-  --global-divider-color: #624c41;
+  --global-bg-color: #2f1f17;
+  --global-card-bg-color: #38281f;
+  --global-code-bg-color: #3b2a21;
+  --global-divider-color: #544339;
   --global-text-color: #e9dece;
-  --global-text-color-light: #c0b1a0;
-  --global-theme-color: #7fc0cc;
-  --global-hover-color: #a9d8e0;
-  --global-hover-text-color: #2b1a11;
-  --global-highlight-color: #7fc0cc;
-  --global-footer-bg-color: #331f15;
-  --global-footer-text-color: #c0b1a0;
+  --global-text-color-light: #b9a998;
+  --global-theme-color: #74b8c5;
+  --global-hover-color: #a2d3dc;
+  --global-hover-text-color: #26170f;
+  --global-highlight-color: #74b8c5;
+  --global-footer-bg-color: #26170f;
+  --global-footer-text-color: #b9a998;
   --global-footer-link-color: #e9dece;
-  --global-distill-app-color: #c0b1a0;
+  --global-distill-app-color: #b9a998;
   --global-back-to-top-bg-color: rgba(233, 222, 206, 0.5);
-  --global-back-to-top-text-color: #2b1a11;
-  --global-newsletter-bg-color: #453126;
+  --global-back-to-top-text-color: #26170f;
+  --global-newsletter-bg-color: #38281f;
   --global-newsletter-text-color: #e9dece;
 
-  --site-label-bg: #5c463a;
-  --site-quote-bar: #8b7263;
-  --site-search-selected: #553f33;
-  --site-search-overlay: rgba(33, 20, 13, 0.75);
+  --site-label-bg: #4f3d32;
+  --site-quote-bar: #7d6556;
+  --site-search-selected: #47342a;
+  --site-search-overlay: rgba(28, 18, 12, 0.75);
 }
 
 /* The rules below apply to both versions. */
