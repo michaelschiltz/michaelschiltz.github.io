@@ -24,7 +24,7 @@ To go live, push to `michaelschiltz.github.io` with `baseurl: ""` and repeat ste
 
 ## Colours
 
-The dark look is the default: bistre background #211610, parchment text #E9DECE, soft teal blue #6DB3C0 for anything clickable. The light look (one click on the sun/moon button) is its counterpart: parchment background #F6F0E6, dark brown text #2B1D15, deep teal #1F6270. Both are set in the block at the end of `assets/css/main.scss`; the dark default and the two-way toggle are set in `assets/js/theme.js`.
+The dark look is the default: chestnut background #3C281D, parchment text #E9DECE, soft teal blue #7FC0CC for anything clickable. The light look (one click on the sun/moon button) is its counterpart: parchment background #F6F0E6, dark brown text #2B1D15, deep teal #1F6270. Both are set in the block at the end of `assets/css/main.scss`; the dark default and the two-way toggle are set in `assets/js/theme.js`.
 
 Both files are local copies of files in the al_folio_core gem. After upgrading the gem, re-copy its versions, re-append the colour block to `main.scss` and redo the two changes marked `LOCAL` in `theme.js`.
 
